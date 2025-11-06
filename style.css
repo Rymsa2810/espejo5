@@ -1,0 +1,60 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 20%, #050510, #000);
+  font-family: "Poppins", sans-serif;
+}
+
+#ad {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  z-index: 1;
+}
+
+#three-root {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+}
+
+#ui {
+  position: fixed;
+  bottom: 6vh;
+  width: 100%;
+  text-align: center;
+  z-index: 4;
+}
+
+#neonMessage {
+  display: inline-block;
+  color: white;
+  font-weight: 700;
+  font-size: clamp(24px, 5vw, 40px);
+  padding: 16px 28px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.06);
+  box-shadow: 0 0 25px rgba(255,0,120,0.6);
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  transition: all 0.8s cubic-bezier(.2,.9,.3,1);
+}
+
+#neonMessage.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 10px #ff2d95; }
+  50% { box-shadow: 0 0 30px #00f0ff; }
+  100% { box-shadow: 0 0 10px #ff2d95; }
+}
+
+.hidden { display: none; }
